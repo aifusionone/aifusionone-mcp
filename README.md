@@ -1,37 +1,42 @@
-# AI Fusion One — pay-per-call data & verification API for AI agents
+# AI Fusion One: pay-per-call data checks for AI agents (MCP + REST, x402 USDC or card)
 
-Remote MCP server + HTTP API. 373 MCP tools (live count: `tools/list` or https://theaiworldnetwork.com/.well-known/mcp.json): weather alerts, hazards, wildfires, product & vehicle recalls, SEC company filings, treasury rates, economic indicators, energy prices, ag stats, space weather, port conditions, cyber threats, web checks, trade rules, supplier matching and more.
+Remote MCP server and REST API with sourced answers for agents: SEC EDGAR company filings, email address validation, website DNS/TLS/security-header checks, currency conversion (ECB rates), time zones, unit conversion, recalls, public US government data and more. Each answer carries sources, retrieved_at, confidence and limitations. Pay per call with x402 (USDC on Base, no account) or with prepaid card credits.
 
-- **Pricing:** from $0.05 per call. Pay per request with [x402](https://x402.org) (USDC on Base, no account), or with All AI LLC one-time prepaid credits bought by card: send `Authorization: Bearer ak_live_...` (same key and balance as https://allai-api.allaihq.workers.dev; packs at https://allai-api.allaihq.workers.dev/#packs). No subscriptions.
-- **Free trial:** send `"trial": true` for 3 free calls a day.
-- **Free test keys:** https://theaiworldnetwork.com/docs#signup
-- **API base:** https://aifusionone.allaihq.workers.dev
-- **MCP endpoint (streamable HTTP):** https://aifusionone.allaihq.workers.dev/mcp
-- **OpenAPI:** https://aifusionone.allaihq.workers.dev/openapi.json
-- **LLM guide:** https://aifusionone.allaihq.workers.dev/llms.txt
-- **Pricing list:** https://aifusionone.allaihq.workers.dev/v1/pricing
+- **MCP endpoint (streamable HTTP):** `https://theaiworldnetwork.com/mcp` lists a curated set of about 30 tools plus a free `find_tools` search. The full set of 373 tools is at `https://theaiworldnetwork.com/mcp/all`. Every tool can be called by name on either URL.
+- **API base:** `https://theaiworldnetwork.com`
+- **OpenAPI 3.1:** https://theaiworldnetwork.com/openapi.json
+- **Catalog with prices, auth and limits (JSON):** https://theaiworldnetwork.com/catalog.json
+- **LLM guide:** https://theaiworldnetwork.com/llms.txt
+- **Status (live endpoint checks):** https://theaiworldnetwork.com/status
+- **Contact:** ops@allaiforms.com
+- The old host `aifusionone.allaihq.workers.dev` still works but `theaiworldnetwork.com` is the current one.
 
 ## MCP client config
 
-The `headers` line is optional (prepaid credits); without it, paid tools return x402 payment requirements.
-
 ```json
-{
-  "mcpServers": {
-    "aifusionone": {
-      "url": "https://aifusionone.allaihq.workers.dev/mcp",
-      "headers": { "Authorization": "Bearer ak_live_YOUR_KEY" }
-    }
-  }
-}
+{ "mcpServers": { "aifusionone": { "url": "https://theaiworldnetwork.com/mcp" } } }
 ```
 
-## Quick test
+Use `https://theaiworldnetwork.com/mcp/all` instead if your client should list every tool.
+
+## Price
+
+**From $0.005 per call; most data lookups are $0.05.** Examples: `time_lookup` and `unit_convert` $0.005; `company_filings`, `email_validate`, `web_check`, `currency_convert` $0.05. Live counts and prices: https://theaiworldnetwork.com/catalog.json. No subscriptions.
+
+## Try it free
+
+- 3 real free calls per client per UTC day, no key: add `"trial": true` to the request body.
+- Free sandbox key (sample data only): https://theaiworldnetwork.com/docs#signup
 
 ```bash
-curl -i https://aifusionone.allaihq.workers.dev/v1/services
+curl -s -X POST https://theaiworldnetwork.com/v1/data/currency_convert \
+  -H 'content-type: application/json' \
+  -d '{"amount":100,"from":"USD","to":"EUR","trial":true}'
 ```
 
-Paid routes answer `402 Payment Required` with x402 v1 and v2 payment details; any x402 client can pay and retry.
+## Paying
 
-Operated by All AI LLC. Contact: ops@allaiforms.com, or open an issue at https://github.com/aifusionone/aifusionone-mcp/issues
+- **x402 (no account):** call a paid route without payment to get HTTP 402 with the requirements (x402 v2 `PAYMENT-REQUIRED`), sign, and retry with `PAYMENT-SIGNATURE`. x402 v1 `X-PAYMENT` is still accepted. Over MCP, pass the payment in the tool's `x402_payment` argument (v1 payload). Details: https://theaiworldnetwork.com/docs#x402
+- **Card:** get a sandbox key, then buy a $10, $25 or $100 credit pack at https://theaiworldnetwork.com/docs#pay-by-card. Card credits run real lookups.
+
+Terms: https://theaiworldnetwork.com/v1/terms · Privacy: https://theaiworldnetwork.com/v1/privacy. Outputs are source-reported information, not advice.
