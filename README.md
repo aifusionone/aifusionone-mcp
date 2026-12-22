@@ -1,5 +1,7 @@
 # AI Fusion One: pay-per-call data checks for AI agents (MCP + REST, x402 USDC or card)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-aifusionone-aifusionone-mcp-1856ec36/badge.svg)](https://www.tensorblock.co/mcp/servers/github-aifusionone-aifusionone-mcp-1856ec36)
+
 Remote MCP server and REST API with sourced answers for agents: SEC EDGAR company filings, email address validation, website DNS/TLS/security-header checks, currency conversion (ECB rates), time zones, unit conversion, recalls, public US government data and more. Each answer carries sources, retrieved_at, confidence and limitations. Pay per call with x402 (USDC on Base, no account) or with prepaid card credits.
 
 - **MCP endpoint (streamable HTTP):** `https://theaiworldnetwork.com/mcp` lists a curated set of 31 tools including a free `find_tools` search. The full set of 376 tools is at `https://theaiworldnetwork.com/mcp/all`. Every tool can be called by name on either URL.
