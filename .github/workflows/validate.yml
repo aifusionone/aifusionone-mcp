@@ -1,0 +1,42 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      verify_live:
+        description: "Run read-only live parity check against theaiworldnetwork.com"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Static validation & unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate manifests, configs, and scripts
+        run: npm run validate
+      - name: Run unit tests
+        run: npm test
+
+  verify-live:
+    name: Read-only live endpoint parity
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_live
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify parity with live theaiworldnetwork.com
+        run: npm run verify:live

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.theaiworldnetwork/aifusionone",
+  "title": "AI Fusion One",
+  "description": "SEC filings, email and web checks, US public data for AI agents. Pay per call: x402 USDC or card.",
+  "version": "0.12.83",
+  "websiteUrl": "https://theaiworldnetwork.com",
+  "icons": [
+    {
+      "src": "https://theaiworldnetwork.com/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://theaiworldnetwork.com/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://theaiworldnetwork.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/aifusionone/aifusionone-mcp",
+    "source": "github"
+  },
+  "_meta": {
+    "com.theaiworldnetwork/profiles": {
+      "default": {
+        "url": "https://theaiworldnetwork.com/mcp",
+        "tool_count": 31,
+        "note": "Core set of 31 tools (curated plus find_tools); every tool is callable by name"
+      },
+      "all": {
+        "url": "https://theaiworldnetwork.com/mcp/all",
+        "tool_count": 376
+      }
+    },
+    "com.theaiworldnetwork/summary": "366 paid tools (376 MCP tools including 10 free helpers), from $0.005 per call"
+  }
+}
