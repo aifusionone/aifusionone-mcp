@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aifusionone": {
+      "type": "http",
+      "url": "https://theaiworldnetwork.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AIFUSIONONE_API_KEY}"
+      }
+    }
+  }
+}

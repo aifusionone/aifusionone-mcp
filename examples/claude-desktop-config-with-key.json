@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aifusionone": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://theaiworldnetwork.com/mcp",
+        "--header",
+        "Authorization:Bearer YOUR_AIFUSIONONE_API_KEY"
+      ]
+    }
+  }
+}

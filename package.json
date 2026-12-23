@@ -1,0 +1,22 @@
+{
+  "name": "@aifusionone/aifusionone-mcp",
+  "version": "0.12.83",
+  "private": true,
+  "type": "module",
+  "description": "Official MCP registry manifest, client configs, runnable examples, and live-parity checks for AI Fusion One (https://theaiworldnetwork.com/mcp).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aifusionone/aifusionone-mcp.git"
+  },
+  "homepage": "https://theaiworldnetwork.com",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
+    "check": "npm run validate && npm test"
+  }
+}

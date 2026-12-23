@@ -1,0 +1,10 @@
+{
+  "name": "aifusionone",
+  "version": "0.12.83",
+  "description": "AI Fusion One remote MCP server: 366 paid tools (376 MCP tools including 10 free helpers) for SEC filings, email/web checks, and US government data. 3 free trial calls/day, then x402 USDC or prepaid card credits.",
+  "mcpServers": {
+    "aifusionone": {
+      "httpUrl": "https://theaiworldnetwork.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "aifusionone-api-key",
+      "description": "AI Fusion One prepaid credit or sandbox API key (starts with afo_)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "aifusionone": {
+      "type": "http",
+      "url": "https://theaiworldnetwork.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:aifusionone-api-key}"
+      }
+    }
+  }
+}

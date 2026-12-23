@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aifusionone": {
+      "type": "http",
+      "url": "https://theaiworldnetwork.com/mcp"
+    }
+  }
+}
