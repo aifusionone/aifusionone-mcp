@@ -2,6 +2,11 @@
 
 Remote MCP server and REST API with sourced answers for agents: SEC EDGAR company filings, email address validation, website DNS/TLS/security-header checks, currency conversion (ECB rates), time zones, unit conversion, recalls, public US government data and more. Each answer carries sources, retrieved_at, confidence and limitations. Pay per call with x402 (USDC on Base, no account) or with prepaid card credits.
 
+> **All AI LLC MCP Ecosystem**
+> - **All AI Data API:** [MCP endpoint](https://allai-api.allaihq.workers.dev/mcp) · [docs](https://allai-api.allaihq.workers.dev/)
+> - **AI Fusion One:** [MCP endpoint](https://theaiworldnetwork.com/mcp) · [docs](https://theaiworldnetwork.com/docs) · [repo](https://github.com/aifusionone/aifusionone-mcp)
+> - **ALL AI FORMS Catalog:** [MCP endpoint](https://allaiforms.com/mcp) · [site](https://allaiforms.com)
+
 - **MCP endpoint (streamable HTTP):** `https://theaiworldnetwork.com/mcp` lists a curated set of 31 tools including a free `find_tools` search. The full set of 376 tools is at `https://theaiworldnetwork.com/mcp/all`. Every tool can be called by name on either URL.
 - **API base:** `https://theaiworldnetwork.com`
 - **OpenAPI 3.1:** https://theaiworldnetwork.com/openapi.json
